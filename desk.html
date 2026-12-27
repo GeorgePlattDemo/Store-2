@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Store Two · Triad Professional Yard</title>
+    <link rel="stylesheet" href="/yard.css" />
+    <link rel="stylesheet" href="/desk.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <span class="brand">Store Two</span> Triad Professional Yard
+        <span class="badge">Fictional branch · No production release</span>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Work areas">
+        <button id="case" class="active">One deck, two deliveries</button
+        ><button id="yard">Operate the yard</button
+        ><a href="/PROFESSIONAL-YARD.md">Yard interview</a
+        ><a href="/STB-CELL-OPT-IN.md">Optional cell</a>
+      </nav>
+      <section id="deck"></section>
+      <section id="manager" hidden>
+        <div class="row">
+          <h1>Branch operations</h1>
+          <div id="revision" class="kicker">TRIAD-PRO-02</div>
+        </div>
+        <p>
+          Publish stock, shop limits and pickup terms. The customer decides
+          which work to disclose and which offer to accept.
+        </p>
+        <form class="card actions" id="login">
+          <label
+            >Manager key from local startup<input
+              type="password"
+              autocomplete="off"
+              id="key"
+              required /></label
+          ><button class="primary">Open desk</button>
+        </form>
+        <div id="notice" role="status"></div>
+        <div id="work" hidden>
+          <div class="row">
+            <span
+              >Save one section at a time. Refresh to see requests. Publishing
+              requires fresh offers. Reservations remain on record.</span
+            ><button id="refresh">Refresh desk</button>
+          </div>
+          <div id="stats" class="stats"></div>
+          <div id="panels"></div>
+        </div>
+      </section>
+      <footer>
+        Scan-to-Build · StorePort 2.1.0 · Modeled USD
+        <a href="/STORE-AGENT-DOCTRINE.md">Decision authority</a>
+      </footer>
+    </main>
+    <script type="module" src="/desk.js"></script>
+  </body>
+</html>

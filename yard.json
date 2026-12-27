@@ -1,0 +1,16 @@
+{
+  "location": "TRIAD-PRO-02",
+  "name": "Store Two · Triad Professional Yard",
+  "origin": "Fictional Greensboro branch",
+  "stock": "section09",
+  "laborMinutes": 360,
+  "deliveryCents": 9500,
+  "courierEnabled": false,
+  "minutesValid": 12,
+  "inventoryHours": 24,
+  "woodService": "select",
+  "publication": {
+    "terms": { "E01": "included" },
+    "stock": "sku,on_hand,price_cents\nSPF-2X4-8,50,470\nSPF-2X4-10,38,580\nSPF-2X4-12,31,690\nSPF-2X4-16,20,930\nSPF-2X6-8,41,690\nSPF-2X6-10,30,870\nSPF-2X6-12,20,1030\nSPF-2X6-16,20,1370\nDOMB-PLY34,8,11500\nMAP-PLY34,6,9600\nS1-PINE-048096-050,12,2800"
+  }
+}
