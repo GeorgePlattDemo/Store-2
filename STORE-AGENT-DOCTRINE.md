@@ -1,60 +1,63 @@
-# Store-2 Agent Doctrine
+# Store agent doctrine
 
 ## Two agents, two authorities, one confirmed requirement
 
-The homeowner helper and the store agent possess different information, represent different authorities, and solve opposite sides of the same problem.
+The customer’s Helper helps the owner express intent, identify missing measurements, confirm a revision and understand the choices. The store agent represents the yard. It can examine the disclosed requirement before a refusal, discover an in-scope option, explain an exception and summarize recurring demand afterward. One store agent suffices. Neither agent owns both sides of the decision. [Governance](GOVERNANCE.md) and Program’s controlling requirements remain authoritative; the agent neither sets a competing policy nor replaces the yard’s own commercial decisions.
 
-- The homeowner helper helps the owner clarify and confirm a requirement. It does not know the yard’s stock, crew calendar, or margin.
-- The store agent is the yard’s intelligent interface to customer-defined demand. It knows the yard’s declared capabilities, inventory, labor constraints, and refusal history. It does not own the requirement and cannot confirm a fact for the owner.
+The yard grants specific, revocable permissions. A permission to read does not permit disclosure to another branch. Permission to query a supplier does not permit acceptance. Keep unrelated home information with the owner and internal costs, margin floors and inventory depth with the yard. Retain only the authorized records for the stated purpose and duration.
 
-Both act on the same confirmed definition. Neither may rewrite it. The store agent is not a second homeowner helper, and it is not only a post-refusal recovery tool.
+The proposed agent works within an approved limit on candidate evaluations. Record the original inquiry, each evaluated candidate, governing facts, reason, time and outcome. Stop when the budget is exhausted or a human decision is necessary. Ordinary software transports records. The deterministic evaluator applies geometry, stock, registered capability, policy, cost and refusal checks. AI may explain these results. It cannot fabricate a fact, change a dimension, override a refusal, expand capability, move money or release work.
 
-## What the store agent does for the yard
+A candidate requires evaluation. An offer requires an attributable supplier decision. Acceptance requires the customer’s consent to that exact offer. Physical release remains separate.
 
-A useful store agent operates before a refusal as well as after one. Under permissions the yard owner has granted, it can:
+## Decisions the yard can delegate for investigation
 
-- Interpret an incoming definition against the yard’s declared stock, operations, and constraints, and surface what is already supportable.
-- Identify the specific missing fact or unsupported element that would prevent evaluation, so the yard can ask for it once instead of refusing a package that is almost complete.
-- Find feasible stock or processing alternatives that stay inside the confirmed definition (different length already on hand, a cut from longer stock, a transfer from another permitted yard) and attach them as attributable options.
-- Recognize when a request requires a provider or service the yard does not offer, and return that boundary clearly rather than a generic refusal.
-- Explain, in the yard’s own terms, why a particular operation is unsupported.
-- Aggregate recurring unmet demand—the same shortfall or the same unsupported operation appearing across unrelated jobs—so the yard can see which capabilities are being requested often enough to investigate.
-- Help the yard judge whether adding a capability would earn its keep, using the count, the constraints, and the yard’s own cost data. The agent does not turn a speculative capability into a current offer.
+- A job needs 40 boards and 38 are available. Check eligible longer stock or ask a permitted branch about two matching boards. Keep the transfer cost, source and timing visible. Until confirmed, the shortage remains.
+- A crew is booked. Check the next feasible date and setup cost. A later date is a proposal until the customer accepts it.
+- A repair may avoid replacement. Request inspection where condition governs feasibility and preserve both alternatives with their respective limitations.
+- Cherry machining is unavailable. Explain the refusal. Pine may be examined with permission. A species change requires a newly confirmed requirement and a fresh yard evaluation.
 
-These are ordinary commercial judgments a yard already makes. The agent makes the relevant yard-side information available at the moment a customer-defined requirement arrives, instead of after the job has stalled or disappeared.
+For a modeled hinge case, revision 1 requests four 35 mm cup routings in pine stiles. The yard lacks that operation. Keep all four requests in the refusal record. A center mark, pilot hole and finished cup are different operations. Offer to investigate marked centers with customer-arranged routing, or request a separate specialist answer. If the owner approves the new split, issue revision 2, retain the part identities and evaluate it again. Declining the proposal leaves the original refusal in place. No executable hinge offer is claimed.
 
-## Refusals as demand evidence
+A recurring exception becomes a management question. Record how often it occurs, why it occurs and the time spent on it. A manager can approve a revised rule after review. The agent cannot promote a workaround to policy. An expanding queue of routine corrections is evidence that the design is adding labor.
 
-A yard’s refusals are potentially valuable demand evidence. If customers repeatedly request work that falls just outside registered capability, the yard can investigate whether adding that capability would be worthwhile. That record is derived only from what the owner allowed the store to see and from the yard’s own responses. It connects directly to the question of whether better-defined demand can make additional local work viable.
+## What the current contract actually carries
 
-The agent surfaces the pattern. The yard decides. Speculative capability is never presented as a current offer.
+| Program 2.1.0 surface | Supported meaning | Boundary |
+|---|---|---|
+| [Node and routes](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/fac8e69d7781d86fa3d1e84b4f9b8438d1952ef2/docs/contracts/storeport-v2/openapi.yaml#L1-L53) | GET /v1/store-node identifies the node and participation. POST /v1/store-answer receives authorized disclosure. POST /v1/store-accept handles a decision. | A participation label cannot qualify equipment. |
+| [Definition and package](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/fac8e69d7781d86fa3d1e84b4f9b8438d1952ef2/docs/contracts/storeport-v2/openapi.yaml#L88-L161) | Package and revision identify selected work. Brace and profile have specific machining structures. | The outdoor kind requires null machining. An operation name cannot carry deck geometry. |
+| [Answers and terms](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/fac8e69d7781d86fa3d1e84b4f9b8438d1952ef2/docs/contracts/storeport-v2/openapi.yaml#L193-L294) | SUPPORTABLE with modeled lines, or UNAVAILABLE, UNRESOLVED or REFUSED. A reply can include offers. Yard terms cover B01, E01, E07 and B08 as priced, included or off. | Store One maps those codes to sanding, extra tags, printed list and vacuuming. The wider service interview is proposed. |
+| [Acceptance and receipt](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/fac8e69d7781d86fa3d1e84b4f9b8438d1952ef2/docs/contracts/storeport-v2/openapi.yaml#L296-L378) | Bind package, offer, approval revision, expiry preview and consent. Exact replay retrieves the same receipt. Lookup alone cannot reserve. | A business refusal may arrive over HTTP 200. A transport failure supplies no supplier answer. A receipt cannot authorize cutting. |
 
-## Examples that stay inside the rules
+The [Store One walkthrough](https://github.com/GeorgePlattDemo/store-one/blob/b90b1cf6369a3974923d35974d0ba6e0a2aed97e/21-interoperability/README.md) demonstrates local policy and simulated job handling. The [User-1 wood-budget path](https://github.com/GeorgePlattDemo/user-1/blob/be9339d03563a09b2feb6ca5eef36523e06c106c/D1.3.md) has its own partial-offer and decision records. Do not send its PARTIAL_OFFER status as a StorePort 2.1.0 answer. Preserve distinct provider receipts. No common endpoint here promises atomic reservations across suppliers, a carrier booking, a deck inspection record or an agent’s candidate history.
 
-- **Quantity shortfall.** A job needs 40 boards; the yard has 38. The agent requests the missing two from another permitted yard and returns an adjusted, attributable offer or a still-refused outcome. The yard also sees that the 38 boards are slow-moving stock.
-- **Out-of-envelope operation.** Specialty hinge routing is first unsupported. The agent can propose a manual step for formal acceptance on that revision. If the same request arrives repeatedly, the count is evidence the yard can use when it next reviews the envelope. The agent does not expand the envelope.
-- **Labor and schedule.** The agent checks the crew calendar and setup cost before a timeline is offered, so the yard does not promise work it cannot schedule or that loses money at the requested quantity.
-- **Repair versus replacement.** Both paths are presented when both are inside the yard’s registered operations; the repair path is marked conditional on inspection.
+For an initial second supplier, connect an independently identified and configured node to the existing Program checks using the existing brace specimen. For the deck, first obtain a Program-approved representation and conformance case for the complete multipart requirement, selectable operation responsibility, exceptions and revision binding. That is the smallest missing contract step. It must reject a dropped part or changed responsibility. It still needs a supplier evaluator and fulfillment evidence. Encoding the deck as free text would defeat the check.
 
-In every case the agent does not rewrite the requirement, does not silently substitute, does not accept on the owner’s behalf, and does not authorize physical work. `physicalRelease` remains false.
+## Reproduce the existing digital reference
 
-## Permissions, not autonomy
+The following are the observed local results reported in the 27 December 2026 owner review at the source revisions linked above, not tests of a Store Two application. The examples remain modeled and `physicalRelease` remains `false`.
 
-The yard owner grants specific, revocable permissions: read a disclosed package, query other participating yards for transferable stock that meets the confirmed constraints, propose a manual operation for single-revision acceptance, and attach alternatives to a response. The agent has no permission to confirm facts, alter the owner’s requirement, expand the registered envelope, move money, or authorize physical work.
+| Check | Observed result |
+|---|---|
+| [Program conformance](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/fac8e69d7781d86fa3d1e84b4f9b8438d1952ef2/tools/storeport.py#L81-L142) with Store One | Pinned checks and adverse cases passed. Two isolated fixtures returned $14.31 and $13.81 for the same brace request. E01 was included in the second yard’s policy. Altered terms failed, lookup created no job, and replay preserved the one modeled reservation in the accepting fixture. Neither fixture is Store Two. |
+| [User-1 HTTP proof](https://github.com/GeorgePlattDemo/user-1/blob/be9339d03563a09b2feb6ca5eef36523e06c106c/05-verification/integration/wood-http.mjs) | Six modeled receipts matched separate Store CLI replays apart from evaluation timestamps. The 16- and 18-inch brace budgets were $10.85 and $10.87. Both alcove elevations returned $411.92. Cherry machining was refused. The $10.06 cut-only offer required explicit customer responsibility for both spots. Stopping the supplier produced HTTP 502 UNRESOLVED with no recorded answer. |
+| [Registration](https://github.com/GeorgePlattDemo/store-one/blob/b90b1cf6369a3974923d35974d0ba6e0a2aed97e/20-runtime/tests/capability-registration.test.mjs) | Five tests passed, including removal of the registered operation. |
+| [Yard integration](https://github.com/GeorgePlattDemo/store-one/blob/b90b1cf6369a3974923d35974d0ba6e0a2aed97e/38-integration/yard.test.mjs) and [System bridge](https://github.com/GeorgePlattDemo/store-one/blob/b90b1cf6369a3974923d35974d0ba6e0a2aed97e/38-integration/system-bridge.test.mjs) | Twelve yard tests passed. The separate System bridge passed with the System checkout and its locked dependencies present. |
 
-A single store agent is sufficient. Nothing in this doctrine requires a second store agent or a swarm.
+To replay in disposable sibling checkouts at the linked revisions, use Node 24, the [Program validation dependencies](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/fac8e69d7781d86fa3d1e84b4f9b8438d1952ef2/.github/workflows/program-check.yml) and the dependencies locked by System. Use a fresh output directory for the wood artifact.
 
-## Relation to existing doctrine
+```sh
+python3 3d-solutions-program/tools/check_program.py
+python3 3d-solutions-program/tools/storeport.py --store store-one
+node store-one/20-runtime/scripts/build-wood.mjs wood-artifact
+node user-1/05-verification/integration/wood-http.mjs wood-artifact
+node --test store-one/20-runtime/tests/capability-registration.test.mjs
+(cd store-one && SYSTEM_ROOT="$PWD/../new-system" node --test 38-integration/*.test.mjs)
+```
 
-The store agent applies rules already present:
+These checks concern the narrow existing digital chain, not deck-level fulfillment, supplier commissioning or physical release.
 
-- Demand as architecture: customer-defined demand can be examined before it is an order.
-- Refusal as an attributable outcome, not a silent default.
-- Unknown stays unknown; no silent substitution.
-- An answer belongs to one revision.
-- The owner retains the requirement; the supplier retains its offer.
-- Repeated unmet demand is evidence for the yard, not an automatic change to capability.
+Automation doesn't inherit authority from competence. It earns permission to proceed through verification.
 
-Store-2 does not create a second pricing engine or a second source of project meaning. It gives the yard an intelligent interface to the customer-defined demand that arrives, so the yard can respond with what it can actually do, explain what it cannot, and see which refusals are worth investigating.
-
-That is the reason Store-2 exists.
+[Return to Store Two](README.md)
