@@ -1,70 +1,60 @@
 # Store-2 Agent Doctrine
 
-## Reason for being
+## Two agents, two authorities, one confirmed requirement
 
-Store One returns an attributable refusal when it cannot meet a confirmed definition from its own stock and registered operations. That refusal is correct. It is also where many jobs stall.
+The homeowner helper and the store agent possess different information, represent different authorities, and solve opposite sides of the same problem.
 
-Store-2 exists so that a refusal need not be the end of the same requirement. An agent operating under permissions the yard owner has already granted may attempt a reconciliation that stays inside the original confirmed definition: can this “no” become a “yes” by drawing on another independent yard’s stock or capacity, at an adjusted price and timeline that remain visible and attributable?
+- The homeowner helper helps the owner clarify and confirm a requirement. It does not know the yard’s stock, crew calendar, or margin.
+- The store agent is the yard’s intelligent interface to customer-defined demand. It knows the yard’s declared capabilities, inventory, labor constraints, and refusal history. It does not own the requirement and cannot confirm a fact for the owner.
 
-## Five ways the agent keeps work moving
+Both act on the same confirmed definition. Neither may rewrite it. The store agent is not a second homeowner helper, and it is not only a post-refusal recovery tool.
 
-1. **Quantity shortfall (transfer)**  
-   A job needs 40 boards. The yard has 38. The agent, if permitted, requests the missing two from another participating yard and returns a single attributable offer with the adjusted price and timeline, or a still-refused outcome.
+## What the store agent does for the yard
 
-2. **Out-of-envelope operation (formal acceptance of a manual step)**  
-   A definition requires hinge routing for specialty hinges that are not in the yard’s registered envelope. The first answer is REFUSED. The agent proposes a manual operation, the yard formally accepts that operation for this revision, and the offer is re-issued. When the same request arrives ten times in a week, the recorded pattern is evidence the yard can use to decide whether the operation should be brought inside the standard envelope.
+A useful store agent operates before a refusal as well as after one. Under permissions the yard owner has granted, it can:
 
-3. **Lead-time collision**  
-   Two required operations cannot be scheduled without overlapping a constraint the owner has already stated. The agent returns the conflict and one or more reordered sequences that still satisfy the confirmed definition, each with its own timeline and price effect.
+- Interpret an incoming definition against the yard’s declared stock, operations, and constraints, and surface what is already supportable.
+- Identify the specific missing fact or unsupported element that would prevent evaluation, so the yard can ask for it once instead of refusing a package that is almost complete.
+- Find feasible stock or processing alternatives that stay inside the confirmed definition (different length already on hand, a cut from longer stock, a transfer from another permitted yard) and attach them as attributable options.
+- Recognize when a request requires a provider or service the yard does not offer, and return that boundary clearly rather than a generic refusal.
+- Explain, in the yard’s own terms, why a particular operation is unsupported.
+- Aggregate recurring unmet demand—the same shortfall or the same unsupported operation appearing across unrelated jobs—so the yard can see which capabilities are being requested often enough to investigate.
+- Help the yard judge whether adding a capability would earn its keep, using the count, the constraints, and the yard’s own cost data. The agent does not turn a speculative capability into a current offer.
 
-4. **Partial repair versus full replacement**  
-   A component can be repaired within the yard’s registered operations or replaced with new stock. The agent presents both paths, with the repair path clearly marked as conditional on inspection, so the owner can choose without the job stalling on an all-or-nothing refusal.
+These are ordinary commercial judgments a yard already makes. The agent makes the relevant yard-side information available at the moment a customer-defined requirement arrives, instead of after the job has stalled or disappeared.
 
-5. **Repeated refusal of the same missing capability**  
-   The same unsupported operation is refused across multiple unrelated jobs. The agent aggregates the count and the stated constraints (without unrelated home data) and surfaces the pattern to the yard: this is demand that arrived and could not be met. The yard decides whether to add the capability; the agent does not expand the envelope on its own.
+## Refusals as demand evidence
 
-In every case the agent does not rewrite the requirement, does not silently substitute, and does not accept on the owner’s behalf. Each alternative remains an offer the yard is prepared to evaluate. `physicalRelease` remains false.
+A yard’s refusals are potentially valuable demand evidence. If customers repeatedly request work that falls just outside registered capability, the yard can investigate whether adding that capability would be worthwhile. That record is derived only from what the owner allowed the store to see and from the yard’s own responses. It connects directly to the question of whether better-defined demand can make additional local work viable.
 
-## The reconciliation function
+The agent surfaces the pattern. The yard decides. Speculative capability is never presented as a current offer.
 
-A job needs 40 boards of a stated species, grade and length. Store-2 has 38. Under Store One rules the answer is REFUSED. Under Store-2 rules the agent may, if the yard owner has permitted it:
+## Examples that stay inside the rules
 
-1. Identify the shortfall against the confirmed definition (quantity, length, grade, or operation).
-2. Request, from one or more other independent yards that have also granted the necessary permission, whether the missing quantity can be transferred or supplied.
-3. If a transfer is available, compose a single offer that states the adjusted total, the split fulfillment, the revised timeline, and the identity of each contributing yard.
-4. Return that offer, or a still-refused outcome if no in-bounds path exists.
+- **Quantity shortfall.** A job needs 40 boards; the yard has 38. The agent requests the missing two from another permitted yard and returns an adjusted, attributable offer or a still-refused outcome. The yard also sees that the 38 boards are slow-moving stock.
+- **Out-of-envelope operation.** Specialty hinge routing is first unsupported. The agent can propose a manual step for formal acceptance on that revision. If the same request arrives repeatedly, the count is evidence the yard can use when it next reviews the envelope. The agent does not expand the envelope.
+- **Labor and schedule.** The agent checks the crew calendar and setup cost before a timeline is offered, so the yard does not promise work it cannot schedule or that loses money at the requested quantity.
+- **Repair versus replacement.** Both paths are presented when both are inside the yard’s registered operations; the repair path is marked conditional on inspection.
 
-The agent does not rewrite the requirement. It does not silently substitute species, grade, or dimensions. It does not accept the offer on the owner’s behalf. The owner still confirms. Each yard still owns its own stock and its own price. `physicalRelease` remains false.
+In every case the agent does not rewrite the requirement, does not silently substitute, does not accept on the owner’s behalf, and does not authorize physical work. `physicalRelease` remains false.
 
 ## Permissions, not autonomy
 
-The yard owner grants the agent specific, revocable permissions:
+The yard owner grants specific, revocable permissions: read a disclosed package, query other participating yards for transferable stock that meets the confirmed constraints, propose a manual operation for single-revision acceptance, and attach alternatives to a response. The agent has no permission to confirm facts, alter the owner’s requirement, expand the registered envelope, move money, or authorize physical work.
 
-- Permission to read the shortfall in a refused package.
-- Permission to query other participating yards for transferable stock that satisfies the confirmed constraints.
-- Permission to propose a manual operation for formal yard acceptance on a single revision.
-- Permission to attach an alternative offer to the refusal.
-- No permission to confirm facts, alter the owner’s requirement, expand the registered envelope, move money, issue permits, or authorize physical work.
-
-These are ordinary delegations a yard owner can give a trusted employee or a software agent. They are not a new form of authority.
-
-## What the agent captures
-
-Every reconciliation attempt is recorded against the refusal that triggered it: what was short, what was requested from others, what was offered, and what the owner ultimately chose. The store sees the demand it could not meet alone. Over time that record shows which lengths, grades, operations, or combinations are repeatedly requested and repeatedly refused—the questions the yard had not thought to ask because the jobs never reached an order.
-
-The insight belongs to the store because it is derived from the store’s own refusals and the permissions it granted. Unrelated home data is never received.
+A single store agent is sufficient. Nothing in this doctrine requires a second store agent or a swarm.
 
 ## Relation to existing doctrine
 
-This function applies rules already present in the Program and the frozen Review package:
+The store agent applies rules already present:
 
-- Demand as architecture: an incomplete or partially met need can still be examined before it becomes an order.
+- Demand as architecture: customer-defined demand can be examined before it is an order.
 - Refusal as an attributable outcome, not a silent default.
 - Unknown stays unknown; no silent substitution.
-- An answer belongs to one revision; a transfer or a newly accepted manual operation changes the offer and must be re-evaluated.
-- The owner retains the requirement; suppliers retain their offers.
-- A repeated refusal is evidence, not an automatic expansion of the envelope.
+- An answer belongs to one revision.
+- The owner retains the requirement; the supplier retains its offer.
+- Repeated unmet demand is evidence for the yard, not an automatic change to capability.
 
-Store-2 does not create a second pricing engine or a second source of project meaning. It adds permitted steps after a refusal: an attempt, under yard-owner permission, to keep the same definition in bounds—by transfer, by formal acceptance of a manual step, or by surfacing the pattern so the yard can decide whether the envelope should grow.
+Store-2 does not create a second pricing engine or a second source of project meaning. It gives the yard an intelligent interface to the customer-defined demand that arrives, so the yard can respond with what it can actually do, explain what it cannot, and see which refusals are worth investigating.
 
 That is the reason Store-2 exists.
