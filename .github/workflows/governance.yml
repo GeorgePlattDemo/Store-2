@@ -1,0 +1,31 @@
+name: Store-2 governance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  governance:
+    name: Program authority
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out adopted Program requirements
+        uses: actions/checkout@v4
+        with:
+          repository: GeorgePlattDemo/3d-solutions-program
+          ref: dbe4561726eb658a68c120bb3a8a8121cc06e878
+          path: .governance
+          persist-credentials: false
+          sparse-checkout: |
+            docs/contracts
+            docs/DEFINITIONS.md
+            tools/storeport.py
+          sparse-checkout-cone-mode: false
+      - name: Verify adopted Program commit
+        working-directory: .
+        run: test "$(git -C .governance rev-parse HEAD)" = dbe4561726eb658a68c120bb3a8a8121cc06e878
+      - name: Require pinned authority and direct references
+        run: |
+          python3 .governance/tools/storeport.py --pins-only
+          for path in docs/contracts/GOVERNANCE.md docs/DEFINITIONS.md docs/contracts/storeport-v2/openapi.yaml tools/storeport.py; do
+            grep -Fq "https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/$path" GOVERNANCE.md
+          done
