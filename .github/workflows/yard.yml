@@ -13,19 +13,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: GeorgePlattDemo/store-one
-          ref: 533706dbbd46b58cfe8a80bb77b151708488d8ce
+          ref: 6d12fbd761774cb5b0219af21ee148dcd196645d
           path: store-one
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: GeorgePlattDemo/user-1
-          ref: c5511a3bfa001f050aa54fd85199a336f62caee3
+          ref: fd904868f78804097ec0f427e5823a7337bf31df
           path: user-1
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: GeorgePlattDemo/3d-solutions-program
-          ref: 262fbaab55c6b0350512e42bff37aac5098afa2a
+          ref: a0456bb1d80d9b77416dcda66db6614e1cacd0d0
           path: program
           persist-credentials: false
       - uses: actions/setup-node@v4
