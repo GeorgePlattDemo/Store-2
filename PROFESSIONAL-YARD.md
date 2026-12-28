@@ -46,7 +46,9 @@ Keep a readable ticket available at every level. A printed ticket confers no mac
 
 ## Service interview for the yard
 
-For each service the manager elects to consider, record the provider, eligible material, limits, price basis, lead time, inspection requirement and withdrawal condition. Separate work included in the material price from separately billed work. An unchecked item stays outside the offer. A checked item starts evaluation. The following is an interview guide, not an extension of the wire format.
+For each service the manager elects to consider, record the provider, eligible material, limits, price basis, lead time, inspection requirement and withdrawal condition. Separate work included in the material price from separately billed work. An unchecked item stays outside consideration. A checked item in the interview records a proposal, not a registered capability or an offer. The following is an interview guide, not an extension of the wire format.
+
+The working desk keeps the A–I interview separate from the published pickup terms. The interview records proposed scope, exclusions and planning inputs; it cannot activate manufacturing or promise capacity. Published pickup terms for the demonstrated brace pair are included, separately priced where supported, or off. A required service that is off prevents a complete offer. Assembly and finishing remain with the customer. Provider relationship entries are fictional planning records, not booked services. The yard must separately register and validate a supported operation before the evaluator can offer it.
 
 | Area | Decisions to record |
 |---|---|
