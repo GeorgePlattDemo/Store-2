@@ -1,19 +1,35 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { randomBytes } from "node:crypto";
-import { launch, release } from "../store-one/36-api/server.mjs";
-import { desk } from "./desk.mjs";
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
+export function prerequisiteError(solo = false) {
+  const siblings = [["store-one", "36-api/server.mjs"]];
+  if (!solo) siblings.push(["user-1", "server.mjs"]);
+  const missing = siblings.filter(([repo, file]) =>
+    !existsSync(new URL("../" + repo + "/" + file, import.meta.url)),
+  );
+  if (!missing.length) return null;
+  return [
+    "Store Two needs these sibling checkouts beside its own folder:",
+    ...missing.map(([repo]) => "  " + repo + ": https://github.com/GeorgePlattDemo/" + repo),
+    "Clone the missing repositories and check out the exact revisions linked in README.md.",
+    "For the yard desk without User-1, use node start.mjs --solo.",
+  ].join("\n");
+}
 export async function start(
   dir,
   ports = [0, 0, 0],
   transport = fetch,
   solo = false,
 ) {
+  const error = prerequisiteError(solo);
+  if (error) throw Error(error);
+  const { launch, release } = await import("../store-one/36-api/server.mjs");
   if (release !== "local-b616a94f0a73ab491d87d714")
     throw Error("Shared engine release mismatch " + release);
+  const { desk } = await import("./desk.mjs");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const two = read("yard.json"),
     stores = [],
@@ -89,12 +105,18 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
+  const solo = process.argv.includes("--solo");
+  const error = prerequisiteError(solo);
+  if (error) {
+    console.error(error);
+    process.exit(1);
+  }
   process.umask(0o077);
   const app = await start(
     process.env.STB_TWO_DIR || join(homedir(), ".stb-two"),
     [3202, 3201, 3200],
     fetch,
-    process.argv.includes("--solo"),
+    solo,
   );
   console.log(
     "Store Two",

@@ -4,8 +4,13 @@ import { mkdtempSync, appendFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { start } from "./start.mjs";
+import { prerequisiteError, start } from "./start.mjs";
 import { ledger, cases } from "./deck.mjs";
+const error = prerequisiteError();
+if (error) {
+  console.error(error);
+  process.exit(1);
+}
 test("one owner, two independent nodes, scoped registration and commitments", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "stb-g2-"));
   const calls = [];
