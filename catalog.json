@@ -1,0 +1,19 @@
+{
+  "storeId": "TRIAD-PRO-02",
+  "itemCount": 1,
+  "items": [
+    {
+      "sku": "S1-PINE-1X8-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "unitPriceUsd": 31.7,
+      "priceBasis": "MODELED",
+      "offered": true,
+      "operations": ["CROSSCUT", "SPOT_ON_LOCATION"]
+    }
+  ]
+}

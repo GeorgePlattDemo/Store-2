@@ -42,6 +42,8 @@ Hold the deck outcome and authorized alternatives fixed. With stock only, return
 
 A narrower test already runs. [Store One’s registration test](https://github.com/GeorgePlattDemo/store-one/blob/b90b1cf6369a3974923d35974d0ba6e0a2aed97e/20-runtime/tests/capability-registration.test.mjs) keeps a fictional job fixed. The unregistered longitudinal profile is refused. Registering the bounded far-edge profile permits a modeled answer. Disabling it restores refusal. The test also rejects wider and physical declarations. This establishes the reversibility of one digital capability.
 
+The [first-build engineering exhibit](https://github.com/GeorgePlattDemo/scan-to-build-review/blob/3002c08ed29cb5a2c35906905d114ba970c3e278/docs/D001-H/README.md) links those decisions to the proposed saw reach, feed spacing and open clearance questions. Use permissioned demand to challenge the need for each station. A registration test cannot establish physical readiness.
+
 ## G. Decide whether it earns its space
 
 Compare the next-best alternative at the same service level. Estimate eligible jobs per month × conversion × contribution per completed job, limited by available shop and handling hours. Subtract incremental fixed costs. Include tooling, inspection, training, downtime, maintenance, floor space, utilities, financing and lost alternative work. Compare slow months and peak months separately.
