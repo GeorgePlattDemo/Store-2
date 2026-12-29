@@ -2,6 +2,8 @@
 
 *Connect what the yard does today. Add what it can do tomorrow.*
 
+G2 · The professional yard business case, two-yard exchange and wider fulfillment network.
+
 A contractor who buys a deck package from the yard already pays someone to cut the lumber. Which cuts would the contractor pay the yard to make before the truck leaves?
 
 Consider two deliveries to the same house. The first carries the boards, hardware and supplies on the pick list. The second includes checked rail pieces in numbered bundles, in the order the crew needs them. The decking still comes long. The contractor wants to select the boards and establish the finished edge on site.
@@ -49,7 +51,7 @@ The working exchange is narrower than the network proposition. Try an instant mo
 | 4 · Add or withdraw an operation | Register the bounded far-edge profile and repeat the alcove request. Store Two returns a [modeled $31.70 answer for one parent board](https://github.com/GeorgePlattDemo/Store-2/blob/25aa7df4cf118bc822235ff1b2c822c8d139e238/verify.mjs#L140-L165). Disable it and refusal returns. Store One's answer remains independent. |
 | 5 · Inspect the network boundary | The [two-yard test](verify.mjs) checks selective disclosure, independent manager authority, stale or changed terms, recovery and supplier outage. |
 
-Use Node 24 and Python 3. Place [Store One](https://github.com/GeorgePlattDemo/store-one/tree/6d12fbd761774cb5b0219af21ee148dcd196645d) and [User-1](https://github.com/GeorgePlattDemo/user-1/tree/fd904868f78804097ec0f427e5823a7337bf31df) beside Store-2 in sibling directories named `store-one` and `user-1`.
+Use Node 24; the full verification workflow uses Python 3.12. Place [Store One](https://github.com/GeorgePlattDemo/store-one/tree/6d12fbd761774cb5b0219af21ee148dcd196645d) and [User-1](https://github.com/GeorgePlattDemo/user-1/tree/fd904868f78804097ec0f427e5823a7337bf31df) beside Store-2 in sibling directories named `store-one` and `user-1`.
 
 Run `node start.mjs` from Store-2. Open the printed Store Two address to explore the ledger or operate the modeled yard with its private manager key. At the printed User-1 address, load Greensboro, choose the yards and preview and confirm package `home-1:0` for the brace or `home-1:1` for the profile. The desk alone runs with `node start.mjs --solo` and Store One.
 
@@ -79,9 +81,9 @@ The industry is already building the connections a yard would need: stock and pr
 
 ## Assistance on the yard's side
 
-The [store agent doctrine](STORE-AGENT-DOCTRINE.md) describes a bounded agent representing the yard. It could investigate a missing board, an available slot at a sister branch, a permitted specialty referral or a different delivery sequence. It may propose an alternative; it cannot silently change the customer's definition.
+The customer confirms the definition first; the yard evaluates it against its own stock and registered capabilities. AI proposes; the human confirms; the Store decides. The proposed [store agent doctrine](STORE-AGENT-DOCTRINE.md) describes a bounded agent representing the yard. It could investigate a missing board, an available slot at a sister branch, a permitted specialty referral or a different delivery sequence. It may propose an alternative; it cannot silently change the customer's definition.
 
-The useful result is a traceable answer, not a convincing conversation. Each provider retains its own authorization, price and decision. A referral is not a reservation. A changed offer needs a new decision. An agent does not register machinery, approve undocumented substitutions, spend money or authorize physical work.
+The useful result is a traceable answer, not a convincing conversation. Each provider retains its own authorization, price and decision. A referral is not a reservation. A changed offer needs a new decision. An agent does not register machinery, approve undocumented substitutions, spend money or authorize physical work. Store Two does not run a store agent yet.
 
 Automation doesn't inherit authority from competence. It earns permission to proceed through verification.
 
